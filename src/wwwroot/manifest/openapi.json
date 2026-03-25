@@ -1,0 +1,91 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Metrum Copilot Chart Skill API",
+    "version": "1.0.0",
+    "description": "API para gerar gráficos reais de histórico e ranking usando um servidor MCP industrial."
+  },
+  "servers": [
+    { "url": "https://skill.memt.com.br" }
+  ],
+  "paths": {
+    "/api/charts/ranking": {
+      "get": {
+        "operationId": "getRankingChart",
+        "summary": "Gera gráfico de ranking entre medidores",
+        "parameters": [
+          { "name": "metric", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "startUtc", "in": "query", "required": true, "schema": { "type": "string", "format": "date-time" } },
+          { "name": "endUtc", "in": "query", "required": true, "schema": { "type": "string", "format": "date-time" } },
+          { "name": "top", "in": "query", "required": false, "schema": { "type": "integer", "default": 5 } },
+          { "name": "order", "in": "query", "required": false, "schema": { "type": "string", "default": "desc" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Gráfico de ranking gerado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ChartResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charts/history": {
+      "get": {
+        "operationId": "getHistoryChart",
+        "summary": "Gera gráfico histórico de um medidor",
+        "parameters": [
+          { "name": "sourceName", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "metric", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "startUtc", "in": "query", "required": true, "schema": { "type": "string", "format": "date-time" } },
+          { "name": "endUtc", "in": "query", "required": true, "schema": { "type": "string", "format": "date-time" } },
+          { "name": "take", "in": "query", "required": false, "schema": { "type": "integer", "default": 5000 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Gráfico histórico gerado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ChartResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChartSeriesPoint": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "number", "format": "decimal" },
+          "secondaryLabel": { "type": "string", "nullable": true }
+        }
+      },
+      "ChartResponse": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "chartType": { "type": "string" },
+          "metric": { "type": "string" },
+          "quantityId": { "type": "integer" },
+          "quantityName": { "type": "string" },
+          "startUtc": { "type": "string" },
+          "endUtc": { "type": "string" },
+          "sourceName": { "type": "string", "nullable": true },
+          "summary": { "type": "string" },
+          "imageUrl": { "type": "string" },
+          "points": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ChartSeriesPoint" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.18/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.18",
+  "version": "1.0.0",
+  "id": "74a3251c-8850-4581-921b-f1bb989c0a88",
+  "developer": {
+    "name": "Metrum",
+    "websiteUrl": "https://skill.memt.com.br",
+    "privacyUrl": "https://skill.memt.com.br/privacy",
+    "termsOfUseUrl": "https://skill.memt.com.br/terms"
+  },
+  "name": {
+    "short": "Metrum Charts",
+    "full": "Metrum Charts Agent"
+  },
+  "description": {
+    "short": "Agente de gráficos industriais para Copilot/Teams.",
+    "full": "Agente declarativo com plugin de gráficos industriais que usa um servidor MCP existente para gerar gráficos reais de histórico e ranking."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#2563EB",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "metrumChartsAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "skill.memt.com.br",
+    "mcpserver.memt.com.br"
+  ]
+}

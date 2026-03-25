@@ -1,0 +1,107 @@
+{
+  "schema_version": "v2.3",
+  "name_for_human": "Metrum Charts",
+  "description_for_human": "Gera gráficos industriais de ranking e histórico para o Copilot.",
+  "namespace": "metrumcharts",
+  "description_for_model": "Use este plugin para gerar gráficos reais de histórico e ranking com dados industriais vindos de um servidor MCP. Use getHistoryChart para séries temporais de um medidor específico e getRankingChart para comparar medidores por uma mesma grandeza no período informado. Nunca use markdown para simular gráficos.",
+  "logo_url": "https://skill.memt.com.br/assets/logo-color.png",
+  "contact_email": "contato@memt.com.br",
+  "legal_info_url": "https://skill.memt.com.br/legal",
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": { "type": "None" },
+      "spec": { "url": "https://skill.memt.com.br/manifest/openapi.json" },
+      "run_for_functions": [ "getRankingChart", "getHistoryChart" ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "getRankingChart",
+      "description": "Gera um gráfico de barras horizontais para ranking entre medidores, como consumo, demanda ou outra grandeza no período informado.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "metric": { "type": "string", "description": "Grandeza pedida pelo usuário, como consumo, demanda, tensão, corrente ou fator de potência." },
+          "startUtc": { "type": "string", "description": "Data inicial em UTC, formato ISO 8601." },
+          "endUtc": { "type": "string", "description": "Data final em UTC, formato ISO 8601." },
+          "top": { "type": "integer", "description": "Quantidade máxima de medidores no ranking." },
+          "order": { "type": "string", "description": "Ordem do ranking: asc ou desc." }
+        },
+        "required": [ "metric", "startUtc", "endUtc" ]
+      },
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.title",
+            "subtitle": "$.subtitle"
+          },
+          "static_template": {
+            "type": "AdaptiveCard",
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.5",
+            "body": [
+              { "type": "TextBlock", "text": "${title}", "weight": "Bolder", "size": "Large", "wrap": true },
+              { "type": "TextBlock", "text": "${subtitle}", "isSubtle": true, "wrap": true },
+              { "type": "Image", "url": "${imageUrl}", "size": "Stretch", "altText": "Gráfico de ranking" },
+              { "type": "TextBlock", "text": "${summary}", "wrap": true },
+              {
+                "type": "FactSet",
+                "facts": [
+                  { "title": "Grandeza", "value": "${quantityName}" },
+                  { "title": "QuantityID", "value": "${quantityId}" },
+                  { "title": "Período", "value": "${startUtc} até ${endUtc}" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "getHistoryChart",
+      "description": "Gera um gráfico de linha com histórico temporal de um medidor específico.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sourceName": { "type": "string", "description": "Nome do medidor." },
+          "metric": { "type": "string", "description": "Grandeza pedida pelo usuário, como consumo, demanda, tensão, corrente ou fator de potência." },
+          "startUtc": { "type": "string", "description": "Data inicial em UTC, formato ISO 8601." },
+          "endUtc": { "type": "string", "description": "Data final em UTC, formato ISO 8601." },
+          "take": { "type": "integer", "description": "Quantidade máxima de pontos." }
+        },
+        "required": [ "sourceName", "metric", "startUtc", "endUtc" ]
+      },
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.title",
+            "subtitle": "$.subtitle"
+          },
+          "static_template": {
+            "type": "AdaptiveCard",
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.5",
+            "body": [
+              { "type": "TextBlock", "text": "${title}", "weight": "Bolder", "size": "Large", "wrap": true },
+              { "type": "TextBlock", "text": "${subtitle}", "isSubtle": true, "wrap": true },
+              { "type": "Image", "url": "${imageUrl}", "size": "Stretch", "altText": "Gráfico histórico" },
+              { "type": "TextBlock", "text": "${summary}", "wrap": true },
+              {
+                "type": "FactSet",
+                "facts": [
+                  { "title": "Medidor", "value": "${sourceName}" },
+                  { "title": "Grandeza", "value": "${quantityName}" },
+                  { "title": "QuantityID", "value": "${quantityId}" },
+                  { "title": "Período", "value": "${startUtc} até ${endUtc}" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
