@@ -1,0 +1,11 @@
+bin/
+obj/
+**/bin/
+**/obj/
+.git/
+.vscode/
+.idea/
+teams-app-package/
+docs/
+*.user
+*.suo
